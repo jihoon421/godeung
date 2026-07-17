@@ -4,7 +4,8 @@ services:
     runtime: node
     plan: free
     region: singapore
-    dockerfilePath: ./Dockerfile
+    buildCommand: tar -xzf app.tar.gz && npm ci && npm run build
+    startCommand: npm start
     healthCheckPath: /api/health
     autoDeployTrigger: commit
     envVars:
