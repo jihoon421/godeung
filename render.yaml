@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: godeungeo-pretend-game
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
