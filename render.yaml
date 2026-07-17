@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: godeungeo-pretend-game
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: tar -xzf app-prebuilt.tar.gz
+    startCommand: cd runtime && node server/dist/index.js
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.22.0
