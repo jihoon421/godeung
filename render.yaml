@@ -1,7 +1,7 @@
 services:
   - type: web
     name: godeungeo-pretend-game
-    runtime: docker
+    runtime: node
     plan: free
     region: singapore
     dockerfilePath: ./Dockerfile
